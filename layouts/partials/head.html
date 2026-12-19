@@ -53,7 +53,10 @@
 {{- if or (eq .Kind "taxonomy") (eq .Kind "term") .Params.noindex }}
 <meta name="robots" content="noindex, follow">
 {{- end }}
-<link rel="canonical" href="{{ .Permalink }}">
+{{- /* The arkits.github.io copy is built with another baseURL; search engines
+  and share previews should still treat archit.xyz as the original. */ -}}
+{{- $canonical := printf "%s%s" site.Params.canonicalBaseURL (strings.TrimPrefix site.BaseURL .Permalink) }}
+<link rel="canonical" href="{{ $canonical }}">
 <meta name="theme-color" content="#202124">
 <meta name="color-scheme" content="dark">
 
@@ -78,7 +81,7 @@
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
-<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:url" content="{{ $canonical }}">
 {{- with $ogImage }}
 <meta property="og:image" content="{{ . }}">
 {{- if $ogW }}

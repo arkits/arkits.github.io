@@ -12,6 +12,8 @@ tag = "tags"
 pagerSize = 5
 
 [params]
+# Canonical URLs always use this, even when built with another baseURL.
+canonicalBaseURL = "https://archit.xyz/"
 contentTypeName = "posts"
 themeColor = "orange"
 showMenuItems = 0
